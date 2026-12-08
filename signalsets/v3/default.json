@@ -261,7 +261,7 @@
   "signals": [
     {"id": "BENTLEY_HVBAT_ENERGY",    "path": "Battery", "fmt": {           "len": 16, "max": 1638,  "div": 40, "unit": "kilowattHours" }, "name": "High voltage battery energy information"},
     {"id": "BENTLEY_NV_ENERGY",       "path": "Engine",  "fmt": {"bix": 16, "len": 8,  "max": 12.75, "div": 20, "unit": "kilowattHours" }, "name": "NV energy requirement"},
-    {"id": "BENTLEY_HIGH_V_EM_HVBAT", "path": "Battery", "fmt": {"bix": 24, "len": 16, "max": 3276,  "div": 20, "unit": "kilowattHours" }, "name": "Electric machine high-voltage battery energy information"}
+    {"id": "BENTLEY_HIGH_V_EM_HVBAT", "path": "Battery", "fmt": {"bix": 24, "len": 16, "max": 3276,  "div": 20, "unit": "kilowattHours" }, "name": "High voltage battery energy information"}
   ]},
 { "hdr": "710", "rax": "77A", "fcm1": true, "dbg": true, "cmd": {"22": "15D1"}, "freq": 5,
   "signals": [
@@ -366,12 +366,12 @@
     {"id": "BENTLEY_DCDC_I",     "path": "Battery", "fmt": {"bix": 8,  "len": 16, "max": 65024, "min": -511,            "add": -511, "unit": "amps"  }, "name": "DC-DC converter, current"},
     {"id": "BENTLEY_DCDC_I_RSV", "path": "Battery", "fmt": {"bix": 24, "len": 16, "max": 65024, "min": -511,            "add": -511, "unit": "amps"  }, "name": "DC-DC converter, reserved current"}
   ]},
-{ "hdr": "710", "rax": "77A", "fcm1": true, "dbg": true, "cmd": {"22": "2A61"}, "freq": 1,
+{ "hdr": "710", "rax": "77A", "fcm1": true, "dbg": true, "cmd": {"22": "2A61"}, "freq": 3600,
   "signals": [
-    {"id": "BENTLEY_SSB_TOTAL_CHARGE",    "path": "Battery", "fmt": {           "len": 32, "max": 100,         "div": 10, "unit": "ampereHours" }, "name": "Start/stop battery total charge"},
     {"id": "BENTLEY_MQB_BAT_TOT_CHG",     "path": "Battery", "fmt": {           "len": 32, "max": 429496729.5, "div": 10, "unit": "ampereHours" }, "name": "Battery total charge"},
-    {"id": "BENTLEY_SSB_TOTAL_DISCHARGE", "path": "Battery", "fmt": {"bix": 32, "len": 32, "max": 100,         "div": 10, "unit": "ampereHours" }, "name": "Start/stop battery total discharge"},
-    {"id": "BENTLEY_MQB_BAT_TOT_DIS",     "path": "Battery", "fmt": {"bix": 32, "len": 32, "max": 429496729.5, "div": 10, "unit": "ampereHours" }, "name": "Battery total discharge"}
+    {"id": "BENTLEY_SSB_TOTAL_CHARGE",    "path": "Battery", "fmt": {           "len": 32, "max": 100,         "div": 10, "unit": "ampereHours" }, "name": "Start/stop battery total charge"},
+    {"id": "BENTLEY_MQB_BAT_TOT_DIS",     "path": "Battery", "fmt": {"bix": 32, "len": 32, "max": 429496729.5, "div": 10, "unit": "ampereHours" }, "name": "Battery total discharge"},
+    {"id": "BENTLEY_SSB_TOTAL_DISCHARGE", "path": "Battery", "fmt": {"bix": 32, "len": 32, "max": 100,         "div": 10, "unit": "ampereHours" }, "name": "Start/stop battery total discharge"}
   ]},
 { "hdr": "710", "rax": "77A", "fcm1": true, "dbg": true, "cmd": {"22": "2AB2"}, "freq": 1,
   "signals": [
@@ -387,8 +387,9 @@
   ]},
 { "hdr": "710", "rax": "77A", "fcm1": true, "dbg": true, "cmd": {"22": "2AB5"}, "freq": 1,
   "signals": [
-    {"id": "BENTLEY_RANGE_EST_CAN",        "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Estimated reserve range"},
-    {"id": "BENTLEY_E_TRON_RANGE_EST_CAN", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Estimated reserve range", "suggestedMetric": "electricRange"}
+    {"id": "BENTLEY_RANGE_TOTAL",          "path": "Trips",   "fmt": {           "len": 16, "max": 2045,  "nullmax": 2045, "unit": "kilometers" }, "name": "Range remaining, total",  "suggestedMetric": "fuelRange"},
+    {"id": "BENTLEY_RANGE_EST_CAN",        "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 65535,                  "unit": "kilometers" }, "name": "Estimated reserve range"},
+    {"id": "BENTLEY_E_TRON_RANGE_EST_CAN", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 65535,                  "unit": "kilometers" }, "name": "Estimated reserve range", "suggestedMetric": "electricRange"}
   ]},
 { "hdr": "710", "rax": "77A", "fcm1": true, "dbg": true, "cmd": {"22": "2AB6"}, "freq": 5,
   "signals": [
@@ -606,7 +607,7 @@
   ]},
 { "hdr": "714", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "02BD"}, "freq": 30,
   "signals": [
-    {"id": "BENTLEY_ODO_V4", "path": "Trips", "fmt": {"bix": 48, "len": 24, "max": 16777215, "nullmax": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+    {"id": "BENTLEY_ODO_V2", "path": "Trips", "fmt": {"bix": 48, "len": 24, "max": 16777215, "nullmax": 16777215, "unit": "kilometers" }, "name": "Odometer"}
   ]},
 { "hdr": "714", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "0530"}, "freq": 0.5,
   "signals": [
@@ -648,7 +649,7 @@
 { "hdr": "714", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "2294"}, "freq": 30,
   "signals": [
     {"id": "BENTLEY_DTE",   "path": "Trips", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance to empty", "suggestedMetric": "fuelRange"},
-    {"id": "BENTLEY_RANGE", "path": "Trips", "fmt": { "len": 16, "max": 255,   "unit": "kilometers" }, "name": "Range remaining",   "suggestedMetric": "fuelRange"}
+    {"id": "BENTLEY_RANGE", "path": "Trips", "fmt": { "len": 16, "max": 255,   "unit": "kilometers" }, "name": "Range remaining"}
   ]},
 { "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "2299"}, "freq": 1,
   "signals": [
@@ -670,7 +671,7 @@
   ]},
 { "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "22E0"}, "freq": 1,
   "signals": [
-    {"id": "BENTLEY_RANGE_DSP", "path": "Trips", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Range remaining, displayed", "suggestedMetric": "electricRange"}
+    {"id": "BENTLEY_RANGE_DSP", "path": "Trips", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Range remaining, displayed"}
   ]},
 { "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "2613"}, "freq": 30,
   "signals": [
@@ -764,12 +765,12 @@
   ]},
 { "hdr": "71D", "rax": "787", "fcm1": true, "dbg": true, "cmd": {"22": "F40C"}, "freq": 0.25,
   "signals": [
-    {"id": "BENTLEY_RPM_71D", "path": "Movement", "fmt": { "len": 16, "max": 16383, "div": 4, "unit": "rpm" }, "name": "Engine RPM"}
+    {"id": "BENTLEY_RPM_71D", "path": "Movement", "fmt": { "len": 16, "max": 16383, "div": 4, "unit": "rpm" }, "name": "Engine RPM", "suggestedMetric": "engineSpeed"}
   ]},
 { "hdr": "71E", "rax": "788", "fcm1": true, "din": "03", "dbg": true, "cmd": {"22": "F105"}, "freq": 1,
   "signals": [
     {"id": "BENTLEY_DIFF_MOTOR_T",  "path": "Engine", "fmt": {           "len": 8, "max": 460, "min": -50, "mul": 2, "add": -50, "unit": "celsius" }, "name": "Motor temperature"},
-    {"id": "BENTLEY_DIFF_OIL_T",    "path": "Engine", "fmt": {"bix": 8,  "len": 8, "max": 460, "min": -50, "mul": 2, "add": -50, "unit": "celsius" }, "name": "Oil temperature"},
+    {"id": "BENTLEY_DIFF_OIL_T",    "path": "Engine", "fmt": {"bix": 8,  "len": 8, "max": 460, "min": -50, "mul": 2, "add": -50, "unit": "celsius" }, "name": "Oil temperature",    "suggestedMetric": "engineOilTemperature"},
     {"id": "BENTLEY_DIFF_CLUTCH_T", "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 460, "min": -50, "mul": 2, "add": -50, "unit": "celsius" }, "name": "Clutch temperature"}
   ]},
 { "hdr": "742", "rax": "7AC", "fcm1": true, "dbg": true, "cmd": {"22": "2609"}, "freq": 1,
@@ -1235,7 +1236,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1008"}, "freq": 30,
   "signals": [
-    {"id": "BENTLEY_FLI", "path": "Fuel", "fmt": { "len": 8, "max": 255, "unit": "percent" }, "name": "Fuel level"}
+    {"id": "BENTLEY_FLI", "path": "Fuel", "fmt": { "len": 8, "max": 255, "unit": "percent" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "100B"}, "freq": 1,
   "signals": [
@@ -1562,7 +1563,7 @@
     {"id": "BENTLEY_ODO_V3",       "path": "Trips",  "fmt": { "len": 32, "max": 4000000000,                                                     "unit": "kilometers" }, "name": "Odometer",                           "suggestedMetric": "odometer"},
     {"id": "BENTLEY_ODO_2_2",      "path": "Trips",  "fmt": { "len": 32, "max": 4294967295,                                                     "unit": "kilometers" }, "name": "Odometer, alternative",              "suggestedMetric": "odometer"},
     {"id": "BENTLEY_ODO_2",        "path": "Trips",  "fmt": { "len": 32, "max": 4294967295,                              "nullmax": 2147483647, "unit": "kilometers" }, "name": "Odometer (alternative)",             "suggestedMetric": "odometer"},
-    {"id": "BENTLEY_ODO_V2",       "path": "Trips",  "fmt": { "len": 32, "max": 4000000000,                              "nullmax": 2147483647, "unit": "kilometers" }, "name": "Odometer",                           "suggestedMetric": "odometer"},
+    {"id": "BENTLEY_ODO_V3",       "path": "Trips",  "fmt": { "len": 32, "max": 4000000000,                              "nullmax": 2147483647, "unit": "kilometers" }, "name": "Odometer",                           "suggestedMetric": "odometer"},
     {"id": "BENTLEY_ECM_10E0_RAW", "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                          "unit": "scalar"     }, "name": "Engine module 10E0, raw"},
     {"id": "BENTLEY_10E0_RAW",     "path": "Engine", "fmt": { "len": 16, "max": 32767,      "min": -32768, "sign": true,                        "unit": "scalar"     }, "name": "Engine read 10E0, signed raw count"}
   ]},
@@ -1673,7 +1674,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1102"}, "freq": 5,
   "signals": [
-    {"id": "BENTLEY_EOT_7E0_V2", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Engine oil temperature"}
+    {"id": "BENTLEY_EOT_7E0_V2", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1104"}, "freq": 1,
   "signals": [
@@ -2160,7 +2161,8 @@
     {"id": "BENTLEY_EOT_V2",       "path": "Engine", "fmt": { "len": 16, "max": 32767,  "min": -32768,                             "sign": true, "unit": "scalar"  }, "name": "Engine control module value 11BE, raw 16-bit", "description": "Replies are signed counts from -34 to 10, not an oil temperature; scaling unknown."},
     {"id": "BENTLEY_PQ35_OIL_T_2", "path": "Engine", "fmt": { "len": 16, "max": 6280.4, "min": -273.1,  "div": 10, "add": -273.1,                "unit": "celsius" }, "name": "Oil temperature variant"},
     {"id": "BENTLEY_PQ46_OIL_T_2", "path": "Engine", "fmt": { "len": 16, "max": 6280,   "min": -273.15, "div": 10, "add": -273.15,               "unit": "celsius" }, "name": "Oil temperature variant",                      "suggestedMetric": "engineOilTemperature"},
-    {"id": "BENTLEY_ECM_11BE_RAW", "path": "Engine", "fmt": { "len": 8,  "max": 255,                                                             "unit": "scalar"  }, "name": "Engine module 11BE, raw"}
+    {"id": "BENTLEY_ECM_11BE_RAW", "path": "Engine", "fmt": { "len": 8,  "max": 255,                                                             "unit": "scalar"  }, "name": "Engine module 11BE, raw"},
+    {"id": "BENTLEY_EOT_2",        "path": "Engine", "fmt": { "len": 16, "max": 6280.4, "min": -273.1,  "div": 10, "add": -273.1,                "unit": "celsius" }, "name": "Engine oil temperature 2",                     "suggestedMetric": "engineOilTemperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "11BF"}, "freq": 1,
   "signals": [
@@ -3248,9 +3250,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "16F3"}, "freq": 0.25,
   "signals": [
-    {"id": "BENTLEY_RPM_7E0",        "path": "Movement", "fmt": { "len": 16, "max": 32767,   "div": 2, "unit": "rpm" }, "name": "Engine RPM",       "suggestedMetric": "engineSpeed"},
-    {"id": "BENTLEY_RPM",            "path": "Movement", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "rpm" }, "name": "Engine RPM"},
-    {"id": "BENTLEY_CRANKSHAFT_VSS", "path": "Movement", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "rpm" }, "name": "Crankshaft speed", "suggestedMetric": "engineSpeed"}
+    {"id": "BENTLEY_RPM_7E0", "path": "Movement", "fmt": { "len": 16, "max": 32767,   "div": 2, "unit": "rpm" }, "name": "Engine RPM", "suggestedMetric": "engineSpeed"},
+    {"id": "BENTLEY_RPM",     "path": "Movement", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "rpm" }, "name": "Engine RPM", "suggestedMetric": "engineSpeed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "16F4"}, "freq": 1,
   "signals": [
@@ -3680,8 +3681,9 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "202F"}, "freq": 5,
   "signals": [
-    {"id": "BENTLEY_EOT_7E0_7E0", "path": "Engine", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1,               "unit": "celsius" }, "name": "Engine oil temperature"},
-    {"id": "BENTLEY_EOT_7E0_V3",  "path": "Engine", "fmt": { "len": 16, "max": 3003,   "min": -3549,  "div": 10, "add": -273.1, "sign": true, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+    {"id": "BENTLEY_EOT_7E0_7E0", "path": "Engine", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1,               "unit": "celsius" }, "name": "Engine oil temperature",            "suggestedMetric": "engineOilTemperature"},
+    {"id": "BENTLEY_EOT_VAR_3",   "path": "Engine", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1,               "unit": "celsius" }, "name": "Engine oil temperature, variant 3"},
+    {"id": "BENTLEY_EOT_7E0_V3",  "path": "Engine", "fmt": { "len": 16, "max": 3003,   "min": -3549,  "div": 10, "add": -273.1, "sign": true, "unit": "celsius" }, "name": "Engine oil temperature",            "suggestedMetric": "engineOilTemperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2032"}, "freq": 1,
   "signals": [
@@ -3910,7 +3912,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2206"}, "freq": 1,
   "signals": [
-    {"id": "BENTLEY_FUEL_LEVEL_7E0_2206",      "path": "Fuel", "fmt": { "len": 8, "max": 255, "nullmax": 255, "unit": "liters" }, "name": "Fuel level"},
+    {"id": "BENTLEY_FUEL_LEVEL_7E0_2206",      "path": "Fuel", "fmt": { "len": 8, "max": 255, "nullmax": 255, "unit": "liters" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"},
     {"id": "BENTLEY_PQ35_FUEL_LEVEL_7E0_2206", "path": "Fuel", "fmt": { "len": 8, "max": 255,                 "unit": "liters" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "24B2"}, "freq": 1,
@@ -4036,7 +4038,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "295A"}, "freq": 30,
   "signals": [
-    {"id": "BENTLEY_ODO_V3",         "path": "Trips", "fmt": { "len": 24, "max": 16777215,                       "unit": "kilometers" }, "name": "Odometer",              "suggestedMetric": "odometer"},
+    {"id": "BENTLEY_ODO_V4",         "path": "Trips", "fmt": { "len": 24, "max": 16777215,                       "unit": "kilometers" }, "name": "Odometer",              "suggestedMetric": "odometer"},
     {"id": "BENTLEY_ODO_2_V2",       "path": "Trips", "fmt": { "len": 32, "max": 4294967295,                     "unit": "kilometers" }, "name": "Odometer, alternative", "suggestedMetric": "odometer"},
     {"id": "BENTLEY_ODO_MILEAGE_V2", "path": "Trips", "fmt": { "len": 24, "max": 16777215,                       "unit": "kilometers" }, "name": "Odometer, mileage"},
     {"id": "BENTLEY_ODO_ECM",        "path": "Trips", "fmt": { "len": 24, "max": 1048575,    "nullmax": 1048575, "unit": "kilometers" }, "name": "Odometer",              "suggestedMetric": "odometer"},
@@ -4460,7 +4462,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "40D5"}, "freq": 5,
   "signals": [
-    {"id": "BENTLEY_EOT_SENS_2", "path": "Engine", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "celsius" }, "name": "Engine oil temperature sensor 2"}
+    {"id": "BENTLEY_EOT_SENS_2", "path": "Engine", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "celsius" }, "name": "Engine oil temperature sensor 2",   "suggestedMetric": "engineOilTemperature"},
+    {"id": "BENTLEY_EOT_VAR_4",  "path": "Engine", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "celsius" }, "name": "Engine oil temperature, variant 4"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "40E2"}, "freq": 5,
   "signals": [
@@ -4858,7 +4861,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F406"}, "freq": 1,
   "signals": [
-    {"id": "BENTLEY_SHORT_TERM_FUEL_TRIM_1", "path": "Fuel", "fmt": { "len": 8, "max": 99.2187, "min": -100, "mul": 25, "div": 32, "add": -100, "unit": "percent" }, "name": "Short term fuel trim bank 1"}
+    {"id": "BENTLEY_SHORT_TERM_FUEL_TRIM_1", "path": "Fuel", "fmt": { "len": 8, "max": 99.2187, "min": -100, "mul": 25, "div": 32, "add": -100, "unit": "percent" }, "name": "Short term fuel trim bank 1", "suggestedMetric": "shortTermFuelTrim"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F407"}, "freq": 1,
   "signals": [
@@ -4867,7 +4870,7 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F40C"}, "freq": 0.25,
   "signals": [
     {"id": "BENTLEY_RPM_V2",     "path": "Movement", "fmt": { "len": 16, "max": 16383, "div": 4, "unit": "rpm" }, "name": "Engine RPM", "suggestedMetric": "engineSpeed"},
-    {"id": "BENTLEY_RPM_7E0_V2", "path": "Movement", "fmt": { "len": 16, "max": 7000,  "div": 4, "unit": "rpm" }, "name": "Engine RPM"}
+    {"id": "BENTLEY_RPM_7E0_V2", "path": "Movement", "fmt": { "len": 16, "max": 7000,  "div": 4, "unit": "rpm" }, "name": "Engine RPM", "suggestedMetric": "engineSpeed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F40D"}, "freq": 0.25,
   "signals": [
@@ -4896,8 +4899,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F431"}, "freq": 5,
   "signals": [
-    {"id": "BENTLEY_CLR_DIST",             "path": "DTCs", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance traveled since dtcs cleared"},
-    {"id": "BENTLEY_E_TRON_TRON_CLR_DIST", "path": "DTCs", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance traveled since diagnostic trouble codes cleared", "suggestedMetric": "distanceSinceDTCsCleared"}
+    {"id": "BENTLEY_CLR_DIST", "path": "DTCs", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance traveled since dtcs cleared", "suggestedMetric": "distanceSinceDTCsCleared"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F433"}, "freq": 1,
   "signals": [
@@ -5158,8 +5160,7 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "103D"}, "freq": 30,
   "signals": [
-    {"id": "BENTLEY_ODO_7E1_2", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"},
-    {"id": "BENTLEY_ODO_3_V2",  "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer"}
+    {"id": "BENTLEY_ODO_7E1_2", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1057"}, "freq": 3600,
   "signals": [
@@ -5784,9 +5785,9 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "2104"}, "freq": 1,
   "signals": [
-    {"id": "BENTLEY_ATF_T",                            "path": "Fluids", "fmt": { "len": 8, "max": 215, "min": -40,  "add": -40,               "unit": "celsius" }, "name": "Automatic transmission fluid temperature"},
+    {"id": "BENTLEY_ATF_T",                            "path": "Fluids", "fmt": { "len": 8, "max": 215, "min": -40,  "add": -40,               "unit": "celsius" }, "name": "Automatic transmission fluid temperature",    "suggestedMetric": "transmissionFluidTemperature"},
     {"id": "BENTLEY_ATF_T_DUAL_CLU",                   "path": "Engine", "fmt": { "len": 8, "max": 127, "min": -128,             "sign": true, "unit": "celsius" }, "name": "Transmission fluid temperature, dual-clutch"},
-    {"id": "BENTLEY_MQB_TCM_ATF_T_VAR_2_DSG_S_TRONIC", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40,  "add": -40,               "unit": "celsius" }, "name": "Automatic transmission fluid temperature, variant 2", "suggestedMetric": "transmissionFluidTemperature"}
+    {"id": "BENTLEY_MQB_TCM_ATF_T_VAR_2_DSG_S_TRONIC", "path": "Engine", "fmt": { "len": 8, "max": 127, "min": -128,             "sign": true, "unit": "celsius" }, "name": "Automatic transmission fluid temperature",    "suggestedMetric": "transmissionFluidTemperature"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "2105"}, "freq": 0.25,
   "signals": [
@@ -6126,7 +6127,7 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "fcm1": true, "dbg": true, "cmd": {"22": "38BF"}, "freq": 5,
   "signals": [
-    {"id": "BENTLEY_ATF_T_2", "path": "Transmission", "fmt": { "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "celsius" }, "name": "Transmission fluid temperature 2"}
+    {"id": "BENTLEY_ATF_T_2", "path": "Transmission", "fmt": { "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "celsius" }, "name": "Transmission fluid temperature 2", "suggestedMetric": "transmissionFluidTemperature"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "fcm1": true, "dbg": true, "cmd": {"22": "38C0"}, "freq": 3600,
   "signals": [
@@ -6324,7 +6325,7 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "F40D"}, "freq": 0.25,
   "signals": [
-    {"id": "BENTLEY_VSS_7E1", "path": "Movement", "fmt": { "len": 8, "max": 255, "nullmax": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "BENTLEY_VSS_7E1", "path": "Movement", "fmt": { "len": 8, "max": 255, "nullmax": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "F449"}, "freq": 0.25,
   "signals": [
@@ -6336,9 +6337,8 @@
   ]},
 { "hdr": "7E5", "rax": "7ED", "din": "03", "dbg": true, "cmd": {"22": "028C"}, "freq": 1,
   "signals": [
-    {"id": "BENTLEY_BMS_SOC",        "path": "Battery", "fmt": { "len": 8, "max": 100,                         "unit": "percent" }, "name": "HV battery state of charge"},
-    {"id": "BENTLEY_HVBAT_SOC_V2",   "path": "Battery", "fmt": { "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "HV battery charge",          "suggestedMetric": "stateOfCharge"},
-    {"id": "BENTLEY_E_TRON_BMS_SOC", "path": "Battery", "fmt": { "len": 8, "max": 100,                         "unit": "percent" }, "name": "HV battery state of charge", "suggestedMetric": "stateOfCharge"}
+    {"id": "BENTLEY_BMS_SOC",      "path": "Battery", "fmt": { "len": 8, "max": 100,                         "unit": "percent" }, "name": "HV battery state of charge", "suggestedMetric": "stateOfCharge"},
+    {"id": "BENTLEY_HVBAT_SOC_V2", "path": "Battery", "fmt": { "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "HV battery charge",          "suggestedMetric": "stateOfCharge"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "1801"}, "freq": 0.25,
   "signals": [
@@ -7241,8 +7241,7 @@
 { "hdr": "7E5", "rax": "7ED", "din": "03", "dbg": true, "cmd": {"22": "1E3B"}, "freq": 1,
   "signals": [
     {"id": "BENTLEY_BMS_CELL_V_SUM", "path": "Battery", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "Cell voltage sum"},
-    {"id": "BENTLEY_HVBAT_V",        "path": "Battery", "fmt": { "len": 16, "max": 1000,   "div": 4,  "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "tractionBatteryVoltage"},
-    {"id": "BENTLEY_HVBAT_VOLTS",    "path": "Battery", "fmt": { "len": 16, "max": 1000,   "div": 4,  "unit": "volts" }, "name": "HV battery voltage"}
+    {"id": "BENTLEY_HVBAT_V",        "path": "Battery", "fmt": { "len": 16, "max": 1000,   "div": 4,  "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "tractionBatteryVoltage"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "1E3C"}, "freq": 30,
   "signals": [
@@ -7251,7 +7250,7 @@
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "1E3D"}, "freq": 5,
   "signals": [
-    {"id": "BENTLEY_HVBAT_CURRENT",        "path": "Battery", "fmt": { "len": 16, "max": 200,        "min": -200,  "div": 4,   "add": -511,  "unit": "amps"   }, "name": "HV battery current"},
+    {"id": "BENTLEY_HVBAT_CURRENT",        "path": "Battery", "fmt": { "len": 16, "max": 200,        "min": -200,  "div": 4,   "add": -511,  "unit": "amps"   }, "name": "HV battery current",                      "suggestedMetric": "tractionBatteryCurrent"},
     {"id": "BENTLEY_HVBAT_I",              "path": "Battery", "fmt": { "len": 32, "max": 4294967295,                                         "unit": "scalar" }, "name": "High-voltage battery current, raw count"},
     {"id": "BENTLEY_HVBAT_I_RAW",          "path": "Battery", "fmt": { "len": 24, "max": 16777215,                                           "unit": "scalar" }, "name": "HV battery current, raw"},
     {"id": "BENTLEY_E_TRON_HVBAT_CURRENT", "path": "Battery", "fmt": { "len": 24, "max": 1500,       "min": -1500, "div": 100, "add": -1500, "unit": "amps"   }, "name": "HV battery current",                      "suggestedMetric": "tractionBatteryCurrent"}
@@ -8107,7 +8106,7 @@
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "11BD"}, "freq": 5,
   "signals": [
-    {"id": "BENTLEY_EOT_FC00", "path": "Engine", "fmt": { "len": 16, "max": 3003.6, "min": -3549.9, "div": 10, "add": -273.1, "sign": true, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+    {"id": "BENTLEY_EOT_FC00", "path": "Engine", "fmt": { "len": 16, "max": 3003.6, "min": -3549.9, "div": 10, "add": -273.1, "sign": true, "unit": "celsius" }, "name": "Engine oil temperature"}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "120E"}, "freq": 1,
   "signals": [
@@ -8179,7 +8178,7 @@
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "16F3"}, "freq": 0.25,
   "signals": [
-    {"id": "BENTLEY_CRANKSHAFT_VSS_V3", "path": "Movement", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "rpm" }, "name": "Crankshaft speed"}
+    {"id": "BENTLEY_CRANKSHAFT_VSS_V2", "path": "Movement", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "rpm" }, "name": "Crankshaft speed", "suggestedMetric": "engineSpeed"}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "tst": "76", "dbg": true, "cmd": {"22": "2005"}, "freq": 1,
   "signals": [
